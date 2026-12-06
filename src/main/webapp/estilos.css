@@ -1,0 +1,71 @@
+@charset "UTF-8"; /* ya venía puesto */
+* { /* el * es para que lo que pongamos después de todas las llaves
+	aplique a todo el documento*/
+	
+	margin: 0; /* concepto y valor */
+	padding: 0;
+}
+
+/*para el cuerpo:*/
+body {
+	font-family: Georgia,serif; /*con serifa son textos donde las 
+		líneas del trazado acaban con un poyete abajo*/
+	font-size: 16px;
+}
+
+/*cabecera, barra de navegación y seccion. Para esas 3 definimos: */
+header, nav, section {
+	background: #eee;
+	border: 1px solid #999;
+	padding: 1%;
+	margin-bottom: 1px;
+	color: black;
+}
+
+/* pie de página: */
+footer {
+	background: #eee;
+	text-align: center;
+}
+
+/* entrada de la barra de navegación (eso significa que los enlaces
+que teníamos de tipo a en la barra de navegacion, les pondremos el 
+siguiente estilo determinado:
+Para programar esto le decimos que en la barra de naveación, cada
+vez que se encuentre a una etiqueta de tipo a, les aplique el 
+siguiente estilo: */
+nav a {
+	margin: 0px 10px 0px 0px;
+}
+
+/* le añadimos esto al final de estilos.css porque hemos visto por
+la imagen del enunciado, que en los recuadros input de texto del 
+formulario estos tienen un pequeño relieve o profundidad*/
+input[type=text] {
+	border-style: inset;
+}
+
+/*Para que nos queden las opciones del select de baja del mismo color
+gris que el fondo, como en la foto del enunciado, hacemos la siguiente
+modificación:*/
+select {
+	background-color: #eee;
+}
+
+/* para indicar que si el tamaño de la pantalla es menor que x pixeles,
+borre las determinadas secciones que nos decia el enunciado y que no las
+muestre en la pagina web.
+esto significa que si tenemos una pantalla que vaya de 0 a 800 pixeles, 
+entonces el header y el footer que no los muestre */
+@media only screen and (max-width: 800px) {
+	header,
+	footer {
+		display: none;
+	}
+}
+
+
+/* para que la tabla de resultados de consulta.html tenga bordes */
+#resultado { margin-top: 10px; }
+#resultado table { border-collapse: collapse; }
+#resultado th, #resultado td { border: 1px solid #999; padding: 4px 12px; text-align: left; }

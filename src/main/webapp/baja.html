@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<!-- todo lo que hay entre las etiquetas html  es
+todo el código de la página web --> 
+<html>
+<head> <!-- no es una cabecera de la pagina web sino la 
+	cabecera del documento con metadatos (no es lo mimso 
+	que un encabezado de la página web -->
+	<meta charset="UTF-8"> <!-- aviso del tipo de caracteres -->
+	<title>Gestión hospitalaria</title>
+	<!-- etiqueta que añadimos para especificar qué hoja de estilos
+	tiene que utilizar esta página: -->
+	<link rel ="stylesheet"
+	href="estilos.css"
+	type="text/css" >
+</head>
+
+<body> <!--1. CABECERA -->
+	<header>
+		<table>
+			<tr> <!--TR nos indica el contenido dentro de una
+				fila de una tabla. Y las etiquetas td nos
+				indican las columnas dentro de cada fila de
+				la tabla. -->
+				<td><img src = "logo.png"></td>
+				<td><h1>Baja</h1></td>
+			</tr>
+		</table>
+	</header>
+	
+	<!--2. UNA BARRA DE NAVEGACIÓN -->
+	<nav>
+		<!--Usamos la etiqueta a para el código correspondiente a 
+		un enlace. En la priemra etiqueta (la que abre) se pone el
+		enlace a ese apartado y entre la primera y segunda etiqueta
+		se pone el nombre o el texto que va a aparecer en la página
+		web para cada uno de esos apartados. -->
+		<a href="index.html">Inicio</a>
+		<a href="alta.html">Alta</a>
+		<a href="baja.html">Baja</a>
+		<a href="consulta.html">Consulta</a>
+	</nav>
+	
+	<!--3. SECCIÓN DE CONTENIDO-->
+	<section>
+		<h1>Baja</h1>
+		<!-- formulario en forma de desplegable: 
+		para ello usamos un método post porque el enunciado nos
+		decía que servía para enviar info. y como accion simplemente
+		ponemos que se va a redirigir a la propia web en la que estoy:
+		baja.html-->
+		<form method="post" action="baja.html">
+			<!-- indicamos que este formulario tiene forma de 
+			desplegable con lo siguiente:  -->
+			<select> <!-- el nombre de variable que se asocia a cada uno
+				de los siguientes nombres es el que aparece entre "" -->
+				<option value="pacienteA">Paula Morata</option>
+				<option value="pacienteB">Ana González</option>
+				<option value="pacienteC">Manuel Morata</option>
+				<option value="pacienteD">Carmen Rodriguez</option>
+			</select>
+			
+			<!-- ahora nos falta el boton de submit que aun sigue dentro
+			del formulario, pero fuera del desplegable: SI LO HACEMOS ASI, 
+			EL BOTON QUEDARA JUSTO AL LADO DEL DESPLEGABLE, UN POCO FEO. 
+			Para elllo mejor antes de esta ponemos un intro con la etiqueta
+			<br>-->
+			<br>
+			<input type="submit" value="submit">
+		</form>
+	</section>
+	
+	<!--4. PIE DE CONTACTO-->
+	<footer>
+		<!--El texto que hace de enlace de página web es el que aparece
+		entre las dos primeras etiquetas a's-->
+		<!--Y como texto del segundo enlace que nos lleva a enviar un mail 
+		a esa dirección con el mailto, ponemos por ejemplo la propia direccion
+		aunque podría ser cualquier otra cosa-->
+		<p><a href="https://moodle.upm.es/titulaciones/oficiales/my/">Paula Morata González</a>
+		Enviar mail a: <a href="mailto:paula.morata@alumnos.upm.es">paula.morata@alumnos.upm.es</a>
+	</footer>
+	
+	
+</body>
+</html>

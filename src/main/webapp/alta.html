@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<!-- todo lo que hay entre las etiquetas html  es
+todo el código de la página web --> 
+<html>
+<head> <!-- no es una cabecera de la pagina web sino la 
+	cabecera del documento con metadatos (no es lo mimso 
+	que un encabezado de la página web -->
+	<meta charset="UTF-8"> <!-- aviso del tipo de caracteres -->
+	<title>Alta</title>
+	<!-- etiqueta que añadimos para especificar qué hoja de estilos
+	tiene que utilizar esta página: -->
+	<link rel ="stylesheet"
+	href="estilos.css"
+	type="text/css" >
+	<!-- el método siguiente recibe el dni que le pase el usuario 
+		y comprueba si es verdadero aplicando el algoritmo siguiente
+		para ver si la letra es correcta: -->
+	<script> 
+		function validar() {
+			let numero, letra, letras, formato;
+			letras = 'TRWAGMYFPDXBNJZSQVHLCKET';
+			formato = /^\d{8}[a-zA-Z]$/;
+			const campoDni = document.forms["formulario"]["dni"];
+			const dni = campoDni.value.trim().toUpperCase();
+			if (formato.test(dni)) {
+				numero = dni.substr(0, dni.length - 1);
+				letra = dni.substr(dni.length - 1, 1);
+				numero = numero % 23;
+				letras = letras.substring(numero, numero + 1);
+				if (letras != letra) {
+					alert("Letra errónea");
+					return false;
+				} else
+					return true;
+			} else {
+				alert("Formato erróneo");
+				return false;
+			}
+		}
+	</script>
+</head>
+
+<body> <!--1. CABECERA -->
+	<header>
+		<table>
+			<tr> <!--TR nos indica el contenido dentro de una
+				fila de una tabla. Y las etiquetas td nos
+				indican las columnas dentro de cada fila de
+				la tabla. -->
+				<td><img src = "logo.png"></td>
+				<td><h1>Gestión hospitalaria</h1></td>
+			</tr>
+		</table>
+	</header>
+	
+	<!--2. UNA BARRA DE NAVEGACIÓN -->
+	<nav>
+		<!--Usamos la etiqueta a para el código correspondiente a 
+		un enlace. En la priemra etiqueta (la que abre) se pone el
+		enlace a ese apartado y entre la primera y segunda etiqueta
+		se pone el nombre o el texto que va a aparecer en la página
+		web para cada uno de esos apartados. -->
+		<a href="index.html">Inicio</a>
+		<a href="alta.html">Alta</a>
+		<a href="baja.html">Baja</a>
+		<a href="consulta.html">Consulta</a>
+	</nav>
+	
+	<!--3. SECCIÓN DE CONTENIDO-->
+	<section>
+		<h1>Alta</h1>
+		<!-- la parte del formulario: lo hacemos con una tabla.
+		ponemos como elemento a la izquierda de cada fila el
+		título de ese campo del formulario, y a la derecha
+		el formulario como tal (el campo de texto).
+		El boton submit lo pondremos como otra fila pero se
+		podría poner tbn fuera de la tabla -->
+		<!-- 1º declaramos el formulario: siempre se hace primero
+		con el nombre, luego el método que será get o post, y luego
+		la accion que va a conllevar la accion de enviar el formulario
+		 y por ultimo expicar el comportamiennto del formulario cuando 
+		le demos al boton de submit, que en este caso sera una accion
+		validar(): ESTA ES LA FUNCION JAVA SCRIPT.
+		eL metodo es post porque envia informacion al servidor (siempre
+		es asi para formularios en general, porque el get pide 
+		info a los servidores)
+		Cuando la gente le de al boton queremos que lo primero de todo 
+		se ejecute la funcion validar() que esta programado en javascript
+		aparte y ya nos lo daban hecho en el enunciado. -->
+		<form name="formulario" method="post" action="alta.html"
+			onsubmit="validar()">
+			<!-- hemos dicho que queremos que nuestro formulario esté
+			compuesto por 4 filas y 2 columnas, menos para la ultima, 
+			que tendrá un sólo elemento -->
+			<table>
+				<tr>
+					<!-- label es la etiqueta para la input que 
+					ponemos a su derecha. Un label es siempre referido
+					a cierto elemento de un formulario.
+					El nombre que hemos puesto entre "" y con minusculas
+					no va a aparecer en ningun sitio, simplemente es el
+					nombre de la variable que va a tener el texto que 
+					introduzca un señor en esa celda.
+					OJO las etiquetas input no se cierran!! -->
+					<td> <label for="nombre">Nombre:</label> </td>
+					<td> <input type="text" name="nombre"> </td>
+				</tr>
+				<tr>
+					<td> <label for="apellidos">Apellidos:</label> </td>
+					<td> <input type="text" name="apellidos"> </td>
+				</tr>
+				<tr>
+					<td> <label for="dni">DNI:</label> </td>
+					<td> <input type="text" name="dni"> </td>
+				</tr>
+				<tr> <!-- aqui solamente queremos el boton submit en la
+					primera columna. Value es lo que queremos que ponga
+					dentro del boton al que tendrá que pulsar el usuario. -->
+					<td> <input type="submit" value="submit"> </td>
+				</tr>
+			</table>
+		</form>
+				
+	</section>
+	
+	<!--4. PIE DE CONTACTO-->
+	<footer>
+		<!--El texto que hace de enlace de página web es el que aparece
+		entre las dos primeras etiquetas a's-->
+		<!--Y como texto del segundo enlace que nos lleva a enviar un mail 
+		a esa dirección con el mailto, ponemos por ejemplo la propia direccion
+		aunque podría ser cualquier otra cosa-->
+		<p><a href="https://moodle.upm.es/titulaciones/oficiales/my/">Paula Morata González</a>
+		Enviar mail a: <a href="mailto:paula.morata@alumnos.upm.es">paula.morata@alumnos.upm.es</a>
+	</footer>
+	
+	
+</body>
+</html>
